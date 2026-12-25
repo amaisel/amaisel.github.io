@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alex Maisel — AI Evals, Causal Studies &amp; Data Products</title>
+  <meta
+    name="description"
+    content="Portfolio of Alex Maisel: Strategic Finance Manager (Applied AI), data scientist by training. Tool-using agents, rigorous LLM evals, causal studies in public data, and interactive data products."
+  />
+  <meta property="og:title" content="Alex Maisel — AI Evals, Causal Studies & Data Products" />
+  <meta
+    property="og:description"
+    content="Small local models, agent loops, evals that grade what a model actually did, and data studies that say how far to trust them."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://amaisel.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">Alex Maisel</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="#causal">Causal studies</a>
+        <a class="nav-link" href="#ai-evals">AI &amp; evals</a>
+        <a class="nav-link" href="#built">Built</a>
+        <a class="nav-link nav-github" href="https://github.com/amaisel" target="_blank" rel="noopener">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Switch to dark mode"
+        >
+          <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <p class="hero-eyebrow">New York, NY · Strategic Finance (Applied AI)</p>
+        <h1>Agents, evals, and honest causal studies.</h1>
+        <p class="hero-lead">
+          I came to software from data science and analytics. I build AI engineering projects
+          — small local models, tool-using agents, and evals that grade what a model actually did
+          — and study cause and effect in public data, publishing uncertainty alongside every claim.
+        </p>
+
+        <div class="hero-meta">
+          <div class="stats-row" aria-label="Portfolio summary">
+            <div class="stat-item">
+              <span class="stat-value">8</span>
+              <span class="stat-label">Open-source projects (MIT)</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">2</span>
+              <span class="stat-label">Live interactive web apps</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">8 / 8</span>
+              <span class="stat-label">Passing CI test suites</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">743</span>
+              <span class="stat-label">Contributions (past year)</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#causal">Explore work</a>
+            <a class="btn btn-secondary" href="https://github.com/amaisel" target="_blank" rel="noopener">
+              View GitHub ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="filter-bar" role="region" aria-label="Filter projects">
+        <div class="filter-group" role="group" aria-label="Project categories">
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="causal" aria-pressed="false">Causal studies</button>
+          <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">AI &amp; evals</button>
+          <button class="filter-btn" type="button" data-filter="built" aria-pressed="false">Apps &amp; tools</button>
+        </div>
+        <span class="filter-count" id="filter-count">10 projects</span>
+      </div>
+    </div>
+
+    <!-- Section 1: Causal Studies -->
+    <section class="section" id="causal" data-category="causal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">01 · Causal inference</p>
+            <h2 class="section-title">Did it cause that?</h2>
+          </div>
+          <p class="section-desc">
+            Natural experiments and synthetic-control style evaluations over public sports and civic data,
+            with pre-analysis plans and explicit bounds on what the data cannot rule out.
+          </p>
+        </div>
+
+        <div class="card-stack">
+          <article class="project-card project-card--featured" id="project-abs-framing">
+            <figure class="card-media" data-zoomable>
+              <img
+                src="assets/abs-framing.png"
+                alt="Extra walks in robot-called Triple-A games: the main estimate and ten robustness checks"
+              />
+              <span class="media-zoom-hint">Click to zoom</span>
+            </figure>
+            <div class="card-body">
+              <div class="card-tag-row">
+                <span class="card-tag">Baseball · Natural experiment</span>
+                <span class="card-status">CI passing</span>
+              </div>
+              <h3 class="card-title">Robot umpires</h3>
+              <p class="card-question">What happens when a robot calls every pitch — and did MLB challenges end framing?</p>
+              <p class="card-finding">
+                In weeks when Triple-A split games between full ABS and human-with-challenges, batters walked more
+                in robot-called games. A second study of MLB’s 2026 challenge season finds no clear end to catcher
+                framing yet.
+              </p>
+              <div class="card-metric">
+                +1.1 walks per 100 PA (95% CI: 0.7 to 1.5) · −0.8 strikeouts (0.3 to 1.3)
+              </div>
+              <p class="card-caveat">
+                Both analysis plans were written before results. Includes synthetic pipeline runs and 38 tests.
+              </p>
+              <div class="card-links">
+                <a class="card-link" href="https://github.com/amaisel/abs-framing/blob/main/docs/triple-a/writeup.md" target="_blank" rel="noopener">Triple-A write-up ↗</a>
+                <a class="card-link" href="https://github.com/amaisel/abs-framing/blob/main/docs/writeup.md" target="_blank" rel="noopener">MLB framing study ↗</a>
+                <a class="card-link card-link--muted" href="https://github.com/amaisel/abs-framing" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-card--featured" id="project-rats-vs-bins">
+            <figure class="card-media" data-zoomable>
+              <img
+                src="assets/rats-vs-bins.png"
+                alt="West Harlem quarterly 311 rat reports against predicted values from similar NYC districts, alongside placebo districts"
+              />
+              <span class="media-zoom-hint">Click to zoom</span>
+            </figure>
+            <div class="card-body">
+              <div class="card-tag-row">
+                <span class="card-tag">NYC Open Data · Policy eval</span>
+                <span class="card-status">CI passing</span>
+              </div>
+              <h3 class="card-title">Rats vs bins</h3>
+              <p class="card-question">Did West Harlem’s containerized street trash bins cut 311 rodent complaints?</p>
+              <p class="card-finding">
+                There is no sign of a drop in 311 reports so far: West Harlem ran above what similar comparison
+                districts predict. Publishing the null result honestly matters more than forcing a headline.
+              </p>
+              <div class="card-metric">
+                +16% vs. predicted (90% range: −21% to +68%) · 52 comparison districts
+              </div>
+              <p class="card-caveat">
+                With only one treated district to study, a modest real benefit could still be hidden by noise.
+              </p>
+              <div class="card-links">
+                <a class="card-link" href="https://github.com/amaisel/rats-vs-bins-nyc/blob/main/docs/writeup.md" target="_blank" rel="noopener">Read write-up ↗</a>
+                <a class="card-link card-link--muted" href="https://github.com/amaisel/rats-vs-bins-nyc" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: AI & Evals -->
+    <section class="section" id="ai-evals" data-category="ai">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">02 · Agents &amp; evaluation</p>
+            <h2 class="section-title">Can AI do the job?</h2>
+          </div>
+          <p class="section-desc">
+            Practical agent loops and automated evaluations that grade what a model actually did —
+            including cost tradeoffs, local 4B hardware limits, and failure modes.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="project-card" id="project-elmsley">
+            <figure class="card-media card-media--contain" data-zoomable>
+              <img
+                src="assets/elmsley-demo.gif"
+                alt="Elms adding a to-do, reading the list back, and asking for confirmation before marking it done on a local MLX model"
+              />
+              <span class="media-zoom-hint">Click to zoom</span>
+            </figure>
+            <div class="card-body">
+              <div class="card-tag-row">
+                <span class="card-tag">Local LLM · Apple Silicon (MLX)</span>
+                <span class="card-status">Safety gated</span>
+              </div>
+              <h3 class="card-title">Elms</h3>
+              <p class="card-question">Can a 4B model on a 16 GB Mac handle email, calendar, and to-dos safely?</p>
+              <p class="card-finding">
+                It took the right actions most of the time across 32 tasks worded six ways each. Because it sometimes
+                tried to follow instructions planted in web pages, code — not the model — requires approval before sending email.
+              </p>
+              <div class="card-metric">
+                90% right actions (95% CI: 83% to 96%) · 192 task runs
+              </div>
+              <div class="card-links">
+                <a class="card-link" href="https://github.com/amaisel/elmsley/blob/main/docs/writeup.md" target="_blank" rel="noopener">Write-up ↗</a>
+                <a class="card-link" href="https://github.com/amaisel/elmsley/blob/main/RESULTS.md" target="_blank" rel="noopener">Full results ↗</a>
+                <a class="card-link card-link--muted" href="https://github.com/amaisel/elmsley" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" id="project-city-data-agent">
+            <figure class="card-media card-media--contain" data-zoomable>
+              <img
+                src="assets/city-data-agent-demo.gif"
+                alt="city-data-agent answering a question about Queens street trees with readable DuckDB SQL and result rows"
+              />
+              <span class="media-zoom-hint">Click to zoom</span>
+            </figure>
+            <div class="card-body">
+              <div class="card-tag-row">
+                <span class="card-tag">Text-to-SQL · DuckDB</span>
+                <span class="card-status">5,400 graded answers</span>
+              </div>
+              <h3 class="card-title">City data agent</h3>
+              <p class="card-question">Does a SQL agent need to explore the database before writing its query?</p>
+              <p class="card-finding">
+                Not on these questions. None of four models scored significantly better in multi-step agent mode than
+                writing a single query — and a model at ~1/18th the cost trailed the best by only 3 points.
+              </p>
+              <div class="card-metric">
+                4 models · 10.9M 311 rows + 4 NYC datasets · 3 pt gap (95% CI: 1.7 to 4.5)
+              </div>
+              <div class="card-links">
+                <a class="card-link" href="https://github.com/amaisel/city-data-agent/blob/main/WRITEUP.md" target="_blank" rel="noopener">Read write-up ↗</a>
+                <a class="card-link card-link--muted" href="https://github.com/amaisel/city-data-agent" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" id="project-elogim-forecaster">
+            <figure class="card-media" data-zoomable>
+              <img
+                src="assets/elogim-desktop.png"
+                alt="N4L NFL forecasting game showing matchup probability sliders, leaderboard, and Elo power rankings"
+              />
+              <span class="media-zoom-hint">Click to zoom</span>
+            </figure>
+            <div class="card-body">
+              <div class="card-tag-row">
+                <span class="card-tag">Forecasting · Backtest</span>
+                <span class="card-status">750 NFL games</span>
+              </div>
+              <h3 class="card-title">N4L forecaster</h3>
+              <p class="card-question">Can an LLM beat Elo, a simple team-rating model, at forecasting NFL games?</p>
+              <p class="card-finding">
+                Not measurably so far. Given Elo’s odds, <code>gpt-oss-120b</code> edged Elo on point score,
+                but the gap was well inside what chance explains. The betting market clearly beat Elo.
+              </p>
+              <div class="card-metric">
+                +222 pts vs. Elo’s 2,588 (95% CI: −112 to +555)
+              </div>
+              <div class="card-links">
+                <a class="card-link" href="https://github.com/amaisel/elogim/blob/main/forecaster/README.md" target="_blank" rel="noopener">Backtest README ↗</a>
+                <a class="card-link card-link--muted" href="https://github.com/amaisel/elogim" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" id="project-claim-checker">
+            <figure class="card-media" data-zoomable>
+              <img
+                src="assets/amreviz-explore.jpg"
+                alt="AmReViz explore view showing a parchment map of the American Revolution eastern seaboard"
+              />
+              <span class="media-zoom-hint">Click to zoom</span>
+            </figure>
+            <div class="card-body">
+              <div class="card-tag-row">
+                <span class="card-tag">Verification · Citations</span>
+                <span class="card-status">WCAG 2.2 AA site</span>
+              </div>
+              <h3 class="card-title">Claim checker (AmReViz)</h3>
+              <p class="card-question">Do the cited pages actually back up my American Revolution site?</p>
+              <p class="card-finding">
+                Audited 325 claims across 47 sourced historical events. The first run surfaced 3 factual errors
+                and 2 dead citations — all now fixed.
+              </p>
+              <div class="card-metric">
+                44% of 325 claims judged fully supported on first pass
+              </div>
+              <div class="card-links">
+                <a class="card-link" href="https://am-re-viz.vercel.app" target="_blank" rel="noopener">Live site ↗</a>
+                <a class="card-link" href="https://github.com/amaisel/AmReViz/blob/main/tools/claim-check/README.md" target="_blank" rel="noopener">Claim checker ↗</a>
+                <a class="card-link card-link--muted" href="https://github.com/amaisel/AmReViz" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Things I've Built -->
+    <section class="section" id="built" data-category="built">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">03 · Software &amp; data products</p>
+            <h2 class="section-title">Things I’ve built</h2>
+          </div>
+          <p class="section-desc">
+            Interactive maps, a full-stack forecasting game, and MCP tooling — mostly Python backends
+            paired with clean JavaScript front ends.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="project-card" id="project-mappiness">
+            <figure class="card-media" data-zoomable>
+              <img
+                src="assets/mappiness-nyc.png"
+                alt="Street-grid neighborhood tile map of New York City generated for the Mappiness six-city study"
+              />
+              <span class="media-zoom-hint">Click to zoom</span>
+            </figure>
+            <div class="card-body">
+              <div class="card-tag-row">
+                <span class="card-tag">Interactive map · Open Data</span>
+                <span class="card-status">Live on Pages</span>
+              </div>
+              <h3 class="card-title">Mappiness</h3>
+              <p class="card-question">Which NYC ZIP code would make you happiest?</p>
+              <p class="card-finding">
+                Scores all 177 NYC ZIP codes across eight measurable factors — trees, dogs, restaurants, quiet,
+                rats, parks, crime, and subway distance — with live sliders and cross-borough neighborhood twins.
+              </p>
+              <div class="card-links">
+                <a class="card-link" href="https://amaisel.github.io/mappiness/" target="_blank" rel="noopener">Open map ↗</a>
+                <a class="card-link" href="https://amaisel.github.io/mappiness/six-cities/" target="_blank" rel="noopener">Six-city study ↗</a>
+                <a class="card-link card-link--muted" href="https://github.com/amaisel/mappiness" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" id="project-espn-mcp">
+            <div class="card-media card-media--code" aria-label="Sample MCP server tool signatures">
+              <div class="code-label">espn-fantasy-baseball-mcp · tools</div>
+              <div class="code-line"><span class="code-fn">check_connection</span>()</div>
+              <div class="code-line"><span class="code-fn">get_league_info</span>(<span class="code-arg">league_id, year</span>)</div>
+              <div class="code-line"><span class="code-fn">get_league_standings</span>(<span class="code-arg">league_id, year</span>)</div>
+              <div class="code-line"><span class="code-fn">get_team_roster</span>(<span class="code-arg">league_id, team_id, year</span>)</div>
+              <div class="code-line"><span class="code-fn">get_matchup_info</span>(<span class="code-arg">league_id, week, year</span>)</div>
+              <div class="code-line"><span class="code-fn">get_accurate_weekly_stats</span>(<span class="code-arg">league_id, week</span>)</div>
+              <div class="code-line code-comment"># built from daily active lineups &amp; MLB game logs</div>
+            </div>
+            <div class="card-body">
+              <div class="card-tag-row">
+                <span class="card-tag">MCP server · Python</span>
+                <span class="card-status">CI passing</span>
+              </div>
+              <h3 class="card-title">ESPN Fantasy Baseball MCP</h3>
+              <p class="card-question">Let Claude read public or private ESPN fantasy leagues accurately.</p>
+              <p class="card-finding">
+                Exposes rosters, standings, matchups, and weekly category totals reconstructed from MLB Stats API
+                game logs and each day’s active lineup (bench and IL excluded).
+              </p>
+              <div class="card-links">
+                <a class="card-link" href="https://github.com/amaisel/espn-fantasy-baseball-mcp#tools" target="_blank" rel="noopener">Tool reference ↗</a>
+                <a class="card-link card-link--muted" href="https://github.com/amaisel/espn-fantasy-baseball-mcp" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" id="project-six-cities">
+            <div class="card-body">
+              <div class="card-tag-row">
+                <span class="card-tag">Comparative urban study</span>
+                <span class="card-status">CI reproduced</span>
+              </div>
+              <h3 class="card-title">Six-city neighborhood twins</h3>
+              <p class="card-question">Which part of Tokyo is most like Williamsburg?</p>
+              <p class="card-finding">
+                Nakano, by open map data. Across 720 searches in London, Paris, Berlin, Tokyo, Barcelona, and NYC,
+                first place stayed #1 in only 44% of robustness checks — so the app recommends a shortlist of three.
+              </p>
+              <div class="card-metric">
+                90% stayed in top 3 across 8/10 robustness tests · 44% kept #1
+              </div>
+              <div class="card-links">
+                <a class="card-link" href="https://amaisel.github.io/mappiness/six-cities/" target="_blank" rel="noopener">Explore study ↗</a>
+                <a class="card-link card-link--muted" href="https://github.com/amaisel/mappiness/blob/main/studies/six-cities/README.md" target="_blank" rel="noopener">Method</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" id="project-n4l-app">
+            <div class="card-body">
+              <div class="card-tag-row">
+                <span class="card-tag">Flask · Postgres · Elo</span>
+                <span class="card-status">~510 tests</span>
+              </div>
+              <h3 class="card-title">N4L forecasting game</h3>
+              <p class="card-question">An invite-only NFL forecasting game for friends and family.</p>
+              <p class="card-finding">
+                Built with FiveThirtyEight-style Brier scoring, automated pick reminders, freshness watchdogs,
+                and Playwright tests — serving as the foundation for the LLM-vs-Elo backtest above.
+              </p>
+              <div class="card-metric">
+                5 scheduled workflows · Elo + Brier scoring · ~510 automated tests
+              </div>
+              <div class="card-links">
+                <a class="card-link" href="https://github.com/amaisel/elogim#readme" target="_blank" rel="noopener">Overview ↗</a>
+                <a class="card-link card-link--muted" href="https://github.com/amaisel/elogim" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How I work -->
+    <section class="section" aria-labelledby="principles-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Approach</p>
+            <h2 class="section-title" id="principles-heading">How I work</h2>
+          </div>
+        </div>
+        <div class="principles-grid">
+          <div class="principle">
+            <h3>Say how far to trust it</h3>
+            <p>
+              Every study reports confidence intervals, robustness checks, and where the design can break.
+              Null results get published right next to positive ones.
+            </p>
+          </div>
+          <div class="principle">
+            <h3>Grade actual behavior</h3>
+            <p>
+              For agents, the bar is what tool calls and actions happened — with deterministic code enforcing
+              approvals where prompts and guardrails fall short.
+            </p>
+          </div>
+          <div class="principle">
+            <h3>Transparent AI tooling</h3>
+            <p>
+              I build with AI coding agents and separate review/audit agents, backed by automated CI,
+              synthetic tests, and reproducible pipelines.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Alex Maisel · New York, NY</span>
+      <div class="footer-links">
+        <a href="https://github.com/amaisel" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://amaisel.github.io/mappiness/" target="_blank" rel="noopener">Mappiness</a>
+        <a href="https://am-re-viz.vercel.app" target="_blank" rel="noopener">AmReViz</a>
+        <span>Plain HTML/CSS · GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox modal -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close image preview">×</button>
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
