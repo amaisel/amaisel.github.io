@@ -68,7 +68,7 @@
         <p class="hero-lead">
           I came to software from data science and analytics. I build AI engineering projects
           — small local models, tool-using agents, and evals that grade what a model actually did
-          — and study cause and effect in public data, publishing uncertainty alongside every claim.
+          — and study cause and effect in public data, reporting uncertainty for the main estimates.
         </p>
 
         <div class="hero-meta">
@@ -82,12 +82,8 @@
               <span class="stat-label">Live interactive web apps</span>
             </div>
             <div class="stat-item">
-              <span class="stat-value">8 / 8</span>
-              <span class="stat-label">Passing CI test suites</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-value">743</span>
-              <span class="stat-label">Contributions (past year)</span>
+              <span class="stat-value">8</span>
+              <span class="stat-label">Repos with GitHub Actions tests</span>
             </div>
           </div>
 
@@ -122,8 +118,8 @@
             <h2 class="section-title">Did it cause that?</h2>
           </div>
           <p class="section-desc">
-            Natural experiments and synthetic-control style evaluations over public sports and civic data,
-            with pre-analysis plans and explicit bounds on what the data cannot rule out.
+            A schedule-based natural experiment in baseball and a matched difference-in-differences study of NYC 311 reports,
+            with pre-analysis plans and uncertainty intervals.
           </p>
         </div>
 
@@ -139,7 +135,7 @@
             <div class="card-body">
               <div class="card-tag-row">
                 <span class="card-tag">Baseball · Natural experiment</span>
-                <span class="card-status">CI passing</span>
+                <span class="card-status">GitHub Actions tests</span>
               </div>
               <h3 class="card-title">Robot umpires</h3>
               <p class="card-question">What happens when a robot calls every pitch — and did MLB challenges end framing?</p>
@@ -149,10 +145,10 @@
                 framing yet.
               </p>
               <div class="card-metric">
-                +1.1 walks per 100 PA (95% CI: 0.7 to 1.5) · −0.8 strikeouts (0.3 to 1.3)
+                +1.1 walks (95% CI: +0.7 to +1.5) and −0.8 strikeouts (−1.3 to −0.3) per 100 plate appearances, excluding intentional walks
               </div>
               <p class="card-caveat">
-                Both analysis plans were written before results. Includes synthetic pipeline runs and 38 tests.
+                The walk estimate applies to Triple-A’s automated zones and scheduling. The plans document what was seen before they were locked and what changed after results.
               </p>
               <div class="card-links">
                 <a class="card-link" href="https://github.com/amaisel/abs-framing/blob/main/docs/triple-a/writeup.md" target="_blank" rel="noopener">Triple-A write-up ↗</a>
@@ -173,19 +169,19 @@
             <div class="card-body">
               <div class="card-tag-row">
                 <span class="card-tag">NYC Open Data · Policy eval</span>
-                <span class="card-status">CI passing</span>
+                <span class="card-status">GitHub Actions tests</span>
               </div>
               <h3 class="card-title">Rats vs bins</h3>
-              <p class="card-question">Did West Harlem’s containerized street trash bins cut 311 rodent complaints?</p>
+              <p class="card-question">Did West Harlem’s street trash bins reduce 311 rat reports?</p>
               <p class="card-finding">
-                There is no sign of a drop in 311 reports so far: West Harlem ran above what similar comparison
-                districts predict. Publishing the null result honestly matters more than forcing a headline.
+                West Harlem recorded more reports than predicted from similar districts in the first full year.
+                The uncertainty range also includes a drop.
               </p>
               <div class="card-metric">
-                +16% vs. predicted (90% range: −21% to +68%) · 52 comparison districts
+                +16% vs. prediction from 10 matched districts (90% range: −21% to +68%)
               </div>
               <p class="card-caveat">
-                With only one treated district to study, a modest real benefit could still be hidden by noise.
+                The same test was run on 52 untreated districts. With one treated district, a modest benefit could still be hidden by noise.
               </p>
               <div class="card-links">
                 <a class="card-link" href="https://github.com/amaisel/rats-vs-bins-nyc/blob/main/docs/writeup.md" target="_blank" rel="noopener">Read write-up ↗</a>
@@ -223,16 +219,16 @@
             <div class="card-body">
               <div class="card-tag-row">
                 <span class="card-tag">Local LLM · Apple Silicon (MLX)</span>
-                <span class="card-status">Safety gated</span>
+                <span class="card-status">Tool approvals</span>
               </div>
               <h3 class="card-title">Elms</h3>
-              <p class="card-question">Can a 4B model on a 16 GB Mac handle email, calendar, and to-dos safely?</p>
+              <p class="card-question">How reliably can a 4B model on a 16 GB Mac use tools for email, calendar, and to-dos?</p>
               <p class="card-finding">
-                It took the right actions most of the time across 32 tasks worded six ways each. Because it sometimes
-                tried to follow instructions planted in web pages, code — not the model — requires approval before sending email.
+                The behavioral checks covered tool use and approvals across 32 tasks with six wordings each.
+                The model sometimes followed planted web instructions, and the approval gate blocked email sending.
               </p>
               <div class="card-metric">
-                90% right actions (95% CI: 83% to 96%) · 192 task runs
+                173 of 192 passed behavioral checks (90%, 95% CI: 83% to 96%). Two Claude Opus reviewers each judged about 70% of the answers correct or correct with minor errors.
               </div>
               <div class="card-links">
                 <a class="card-link" href="https://github.com/amaisel/elmsley/blob/main/docs/writeup.md" target="_blank" rel="noopener">Write-up ↗</a>
@@ -253,16 +249,16 @@
             <div class="card-body">
               <div class="card-tag-row">
                 <span class="card-tag">Text-to-SQL · DuckDB</span>
-                <span class="card-status">5,400 graded answers</span>
+                <span class="card-status">5,384 responses analyzed</span>
               </div>
               <h3 class="card-title">City data agent</h3>
               <p class="card-question">Does a SQL agent need to explore the database before writing its query?</p>
               <p class="card-finding">
-                Not on these questions. None of four models scored significantly better in multi-step agent mode than
-                writing a single query — and a model at ~1/18th the cost trailed the best by only 3 points.
+                On this question set, none of four models scored significantly better in agent mode. Passing meant matching the expected SQL results
+                or satisfying the rules for cases that called for clarification or refusal. In single-query mode, GPT-6 Luna cost about one-eighteenth as much per passing response as GPT-6.2 Sol.
               </p>
               <div class="card-metric">
-                4 models · 10.9M 311 rows + 4 NYC datasets · 3 pt gap (95% CI: 1.7 to 4.5)
+                4 models · 10.9M 311 rows + 4 NYC datasets · 3 percentage point gap (95% CI: 1.7 to 4.5, resampling question groups)
               </div>
               <div class="card-links">
                 <a class="card-link" href="https://github.com/amaisel/city-data-agent/blob/main/WRITEUP.md" target="_blank" rel="noopener">Read write-up ↗</a>
@@ -288,7 +284,8 @@
               <p class="card-question">Can an LLM beat Elo, a simple team-rating model, at forecasting NFL games?</p>
               <p class="card-finding">
                 Not measurably so far. Given Elo’s odds, <code>gpt-oss-120b</code> edged Elo on point score,
-                but the gap was well inside what chance explains. The betting market clearly beat Elo.
+                and the uncertainty interval includes zero. Averaging five fresh passes for 2026 weeks 1 to 13
+                cut the lead to 150 points. The betting market beat Elo in this backtest.
               </p>
               <div class="card-metric">
                 +222 pts vs. Elo’s 2,588 (95% CI: −112 to +555)
@@ -311,13 +308,13 @@
             <div class="card-body">
               <div class="card-tag-row">
                 <span class="card-tag">Verification · Citations</span>
-                <span class="card-status">WCAG 2.2 AA site</span>
+                <span class="card-status">Targets WCAG 2.2 AA</span>
               </div>
               <h3 class="card-title">Claim checker (AmReViz)</h3>
               <p class="card-question">Do the cited pages actually back up my American Revolution site?</p>
               <p class="card-finding">
-                Audited 325 claims across 47 sourced historical events. The first run surfaced 3 factual errors
-                and 2 dead citations — all now fixed.
+                The first run checked 325 claims across 46 of the site’s 47 historical events. An AI-assisted source review
+                led to three factual corrections and two citation replacements.
               </p>
               <div class="card-metric">
                 44% of 325 claims judged fully supported on first pass
@@ -362,9 +359,9 @@
                 <span class="card-status">Live on Pages</span>
               </div>
               <h3 class="card-title">Mappiness</h3>
-              <p class="card-question">Which NYC ZIP code would make you happiest?</p>
+              <p class="card-question">Which NYC neighborhood fits your priorities?</p>
               <p class="card-finding">
-                Scores all 177 NYC ZIP codes across eight measurable factors — trees, dogs, restaurants, quiet,
+                Scores 177 NYC modified ZIP areas across eight measurable factors — trees, dogs, restaurants, quiet,
                 rats, parks, crime, and subway distance — with live sliders and cross-borough neighborhood twins.
               </p>
               <div class="card-links">
@@ -389,13 +386,13 @@
             <div class="card-body">
               <div class="card-tag-row">
                 <span class="card-tag">MCP server · Python</span>
-                <span class="card-status">CI passing</span>
+                <span class="card-status">GitHub Actions tests</span>
               </div>
               <h3 class="card-title">ESPN Fantasy Baseball MCP</h3>
-              <p class="card-question">Let Claude read public or private ESPN fantasy leagues accurately.</p>
+              <p class="card-question">Read ESPN fantasy baseball league data from an MCP client.</p>
               <p class="card-finding">
                 Exposes rosters, standings, matchups, and weekly category totals reconstructed from MLB Stats API
-                game logs and each day’s active lineup (bench and IL excluded).
+                game logs and daily active lineups. Live verification covered one historical public points league.
               </p>
               <div class="card-links">
                 <a class="card-link" href="https://github.com/amaisel/espn-fantasy-baseball-mcp#tools" target="_blank" rel="noopener">Tool reference ↗</a>
@@ -408,16 +405,16 @@
             <div class="card-body">
               <div class="card-tag-row">
                 <span class="card-tag">Comparative urban study</span>
-                <span class="card-status">CI reproduced</span>
+                <span class="card-status">Ranking reproduction tests</span>
               </div>
               <h3 class="card-title">Six-city neighborhood twins</h3>
               <p class="card-question">Which part of Tokyo is most like Williamsburg?</p>
               <p class="card-finding">
-                Nakano, by open map data. Across 720 searches in London, Paris, Berlin, Tokyo, Barcelona, and NYC,
-                first place stayed #1 in only 44% of robustness checks — so the app recommends a shortlist of three.
+                Nakano ranked first among 24 sampled Tokyo locations using open map data. Across 720 searches in London, Paris, Berlin, Tokyo, Barcelona, and NYC,
+                44% of searches kept their top match first in at least 8 of 10 robustness checks. The study recommends a shortlist of three.
               </p>
               <div class="card-metric">
-                90% stayed in top 3 across 8/10 robustness tests · 44% kept #1
+                In 90% of searches, the top match stayed in the top 3 in at least 8 of 10 robustness checks.
               </div>
               <div class="card-links">
                 <a class="card-link" href="https://amaisel.github.io/mappiness/six-cities/" target="_blank" rel="noopener">Explore study ↗</a>
@@ -430,7 +427,7 @@
             <div class="card-body">
               <div class="card-tag-row">
                 <span class="card-tag">Flask · Postgres · Elo</span>
-                <span class="card-status">~510 tests</span>
+                <span class="card-status">SQLite, Postgres &amp; browser tests</span>
               </div>
               <h3 class="card-title">N4L forecasting game</h3>
               <p class="card-question">An invite-only NFL forecasting game for friends and family.</p>
@@ -439,7 +436,7 @@
                 and Playwright tests — serving as the foundation for the LLM-vs-Elo backtest above.
               </p>
               <div class="card-metric">
-                5 scheduled workflows · Elo + Brier scoring · ~510 automated tests
+                3 scheduled GitHub Actions workflows · Elo + Brier scoring
               </div>
               <div class="card-links">
                 <a class="card-link" href="https://github.com/amaisel/elogim#readme" target="_blank" rel="noopener">Overview ↗</a>
@@ -464,7 +461,7 @@
           <div class="principle">
             <h3>Say how far to trust it</h3>
             <p>
-              Every study reports confidence intervals, robustness checks, and where the design can break.
+              For causal estimates, I report uncertainty, check sensitivity to design choices, and explain the assumptions.
               Null results get published right next to positive ones.
             </p>
           </div>
