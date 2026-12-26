@@ -82,12 +82,8 @@
               <span class="stat-label">Live interactive web apps</span>
             </div>
             <div class="stat-item">
-              <span class="stat-value">8 / 8</span>
-              <span class="stat-label">Passing CI test suites</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-value">743</span>
-              <span class="stat-label">Contributions (past year)</span>
+              <span class="stat-value">8</span>
+              <span class="stat-label">Repos with GitHub Actions tests</span>
             </div>
           </div>
 
@@ -122,8 +118,8 @@
             <h2 class="section-title">Did it cause that?</h2>
           </div>
           <p class="section-desc">
-            Natural experiments and synthetic-control style evaluations over public sports and civic data,
-            with pre-analysis plans and explicit bounds on what the data cannot rule out.
+            A schedule-based natural experiment in baseball and a matched difference-in-differences study of NYC 311 reports,
+            with pre-analysis plans and uncertainty intervals.
           </p>
         </div>
 
@@ -232,7 +228,7 @@
                 The model sometimes followed planted web instructions, and the approval gate blocked email sending.
               </p>
               <div class="card-metric">
-                173 of 192 passed behavioral checks (90%, 95% CI: 83% to 96%). Two AI reviewers judged about 70% of answers correct.
+                173 of 192 passed behavioral checks (90%, 95% CI: 83% to 96%). Two Claude Opus reviewers each judged about 70% of the answers correct or correct with minor errors.
               </div>
               <div class="card-links">
                 <a class="card-link" href="https://github.com/amaisel/elmsley/blob/main/docs/writeup.md" target="_blank" rel="noopener">Write-up ↗</a>
@@ -253,13 +249,13 @@
             <div class="card-body">
               <div class="card-tag-row">
                 <span class="card-tag">Text-to-SQL · DuckDB</span>
-                <span class="card-status">~5,400 graded responses</span>
+                <span class="card-status">5,384 responses analyzed</span>
               </div>
               <h3 class="card-title">City data agent</h3>
               <p class="card-question">Does a SQL agent need to explore the database before writing its query?</p>
               <p class="card-finding">
-                On this question set, none of four models scored significantly better in agent mode. The grader compared SQL results and checked
-                whether the model asked or declined appropriately. In single-query mode, GPT-6 Luna cost about one-eighteenth as much per correct result as GPT-6.2 Sol.
+                On this question set, none of four models scored significantly better in agent mode. Passing meant matching the expected SQL results
+                or satisfying the rules for cases that called for clarification or refusal. In single-query mode, GPT-6 Luna cost about one-eighteenth as much per passing response as GPT-6.2 Sol.
               </p>
               <div class="card-metric">
                 4 models · 10.9M 311 rows + 4 NYC datasets · 3 percentage point gap (95% CI: 1.7 to 4.5, resampling question groups)
@@ -288,7 +284,8 @@
               <p class="card-question">Can an LLM beat Elo, a simple team-rating model, at forecasting NFL games?</p>
               <p class="card-finding">
                 Not measurably so far. Given Elo’s odds, <code>gpt-oss-120b</code> edged Elo on point score,
-                and the uncertainty interval includes zero. The betting market beat Elo in this backtest.
+                and the uncertainty interval includes zero. Averaging five fresh passes for 2026 weeks 1 to 13
+                cut the lead to 150 points. The betting market beat Elo in this backtest.
               </p>
               <div class="card-metric">
                 +222 pts vs. Elo’s 2,588 (95% CI: −112 to +555)
@@ -316,8 +313,8 @@
               <h3 class="card-title">Claim checker (AmReViz)</h3>
               <p class="card-question">Do the cited pages actually back up my American Revolution site?</p>
               <p class="card-finding">
-                The first run checked 325 claims across 46 of the site’s 47 historical events. Reviewing the flagged claims
-                and other sources confirmed 3 factual errors and identified 2 dead citations, all since corrected.
+                The first run checked 325 claims across 46 of the site’s 47 historical events. An AI-assisted source review
+                led to three factual corrections and two citation replacements.
               </p>
               <div class="card-metric">
                 44% of 325 claims judged fully supported on first pass
@@ -362,7 +359,7 @@
                 <span class="card-status">Live on Pages</span>
               </div>
               <h3 class="card-title">Mappiness</h3>
-              <p class="card-question">Which NYC ZIP code would make you happiest?</p>
+              <p class="card-question">Which NYC neighborhood fits your priorities?</p>
               <p class="card-finding">
                 Scores 177 NYC modified ZIP areas across eight measurable factors — trees, dogs, restaurants, quiet,
                 rats, parks, crime, and subway distance — with live sliders and cross-borough neighborhood twins.
@@ -413,7 +410,7 @@
               <h3 class="card-title">Six-city neighborhood twins</h3>
               <p class="card-question">Which part of Tokyo is most like Williamsburg?</p>
               <p class="card-finding">
-                Nakano, by open map data. Across 720 searches in London, Paris, Berlin, Tokyo, Barcelona, and NYC,
+                Nakano ranked first among 24 sampled Tokyo locations using open map data. Across 720 searches in London, Paris, Berlin, Tokyo, Barcelona, and NYC,
                 44% of searches kept their top match first in at least 8 of 10 robustness checks. The study recommends a shortlist of three.
               </p>
               <div class="card-metric">
