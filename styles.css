@@ -349,6 +349,7 @@ button:focus-visible {
 
 /* ---------- Sections ---------- */
 .section {
+  scroll-margin-top: 65px;
   padding: clamp(2.5rem, 5vw, 3.75rem) 0;
   border-bottom: 1px solid var(--rule);
 }
