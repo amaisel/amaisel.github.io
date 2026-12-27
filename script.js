@@ -43,11 +43,16 @@
   const updateFilter = (filter) => {
     let visibleCards = 0;
     sections.forEach((section) => {
-      const match = filter === "all" || section.dataset.category === filter;
-      section.hidden = !match;
-      if (match) {
-        visibleCards += section.querySelectorAll(".project-card").length;
-      }
+      const cards = Array.from(section.querySelectorAll(".project-card"));
+      let sectionCount = 0;
+      cards.forEach((card) => {
+        const category = card.dataset.category || section.dataset.category;
+        const match = filter === "all" || category === filter;
+        card.hidden = !match;
+        if (match) sectionCount += 1;
+      });
+      section.hidden = sectionCount === 0;
+      visibleCards += sectionCount;
     });
     filterBtns.forEach((btn) => {
       const active = btn.dataset.filter === filter;
@@ -63,6 +68,10 @@
 
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => updateFilter(btn.dataset.filter));
+  });
+  // In-page navigation should reveal a section hidden by the active filter.
+  document.querySelectorAll('.site-nav a[href^="#"], .hero-actions a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", () => updateFilter("all"));
   });
   updateFilter("all");
 
