@@ -76,7 +76,7 @@
           <div class="stats-row" aria-label="Portfolio summary">
             <div class="stat-item">
               <span class="stat-value">18/22</span>
-              <span class="stat-label">Elms held-out behavioral cases passed</span>
+              <span class="stat-label">Elms held-out behavioral checks passed</span>
             </div>
             <div class="stat-item">
               <span class="stat-value">5,384</span>
@@ -146,6 +146,7 @@
                 18 of 22 held-out cases passed behavioral checks (82%, 95% CI: 61% to 93%).
               </div>
               <p class="card-caveat">
+                Two held-out cases were written alongside the calendar fix and are less independent of it.
                 Two AI reviewers judged about 70% of answers correct or correct with minor errors in the separate
                 192-run development experiment. The results explain test limitations and later grader fixes.
               </p>
@@ -180,7 +181,8 @@
                 In single-query mode, GPT-6 Luna cost about one-eighteenth as much per passing response as GPT-6.2 Sol, with a 3 percentage point score gap.
               </div>
               <p class="card-caveat">
-                Passing meant matching expected SQL results or satisfying clarification or refusal criteria.
+                Most questions required matching SQL results, a clarification or a refusal.
+                One question also accepted runnable SQL and an answer mentioning the correct date, without checking the arithmetic.
                 The write-up traces rate calculation failures to data joins and explains the regrading limitations.
               </p>
               <div class="card-links">
@@ -207,7 +209,7 @@
                 Brier scoring and multiplayer browser tests.
               </p>
               <div class="card-metric">
-                A late retry from one device cannot overwrite a more recent pick from another.
+                Browser picks carry their saved base so stale retries can be rejected when newer picks exist.
               </div>
               <p class="card-caveat">
                 Invite-only league for friends and family. The screenshot uses synthetic data.
