@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Alex Maisel — AI Evals, Causal Studies &amp; Data Products</title>
+  <title>Alex Maisel | Applied AI, Evaluation &amp; Software</title>
   <meta
     name="description"
-    content="Portfolio of Alex Maisel: Strategic Finance Manager (Applied AI), data scientist by training. Tool-using agents, rigorous LLM evals, causal studies in public data, and interactive data products."
+    content="Portfolio of Alex Maisel, Strategic Finance Manager (Applied AI) at LinkedIn. Internal AI applications, agent reliability, model evaluation, software and causal studies."
   />
-  <meta property="og:title" content="Alex Maisel — AI Evals, Causal Studies & Data Products" />
+  <meta property="og:title" content="Alex Maisel | Applied AI, Evaluation &amp; Software" />
   <meta
     property="og:description"
-    content="Small local models, agent loops, evals that grade what a model actually did, and data studies that say how far to trust them."
+    content="AI applications, agent reliability, model evaluation, and software for real users."
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://amaisel.github.io/" />
@@ -29,9 +29,10 @@
     <div class="container header-inner">
       <a class="brand" href="#top">Alex Maisel</a>
       <nav class="site-nav" aria-label="Primary navigation">
-        <a class="nav-link" href="#causal">Causal studies</a>
+        <a class="nav-link" href="#featured">Featured</a>
         <a class="nav-link" href="#ai-evals">AI &amp; evals</a>
-        <a class="nav-link" href="#built">Built</a>
+        <a class="nav-link" href="#built">Apps &amp; tools</a>
+        <a class="nav-link" href="#causal">Causal studies</a>
         <a class="nav-link nav-github" href="https://github.com/amaisel" target="_blank" rel="noopener">
           GitHub <span aria-hidden="true">↗</span>
         </a>
@@ -64,31 +65,31 @@
     <section class="hero">
       <div class="container">
         <p class="hero-eyebrow">New York, NY · Strategic Finance (Applied AI)</p>
-        <h1>Agents, evals, and honest causal studies.</h1>
+        <h1>I build AI applications and test how well they work.</h1>
         <p class="hero-lead">
-          I came to software from data science and analytics. I build AI engineering projects
-          — small local models, tool-using agents, and evals that grade what a model actually did
-          — and study cause and effect in public data, reporting uncertainty for the main estimates.
+          At LinkedIn, I've built and operated internal AI applications for sales and finance teams.
+          My open source work focuses on agent reliability, model evaluation and software for
+          real users. My background is in statistics and financial econometrics.
         </p>
 
         <div class="hero-meta">
           <div class="stats-row" aria-label="Portfolio summary">
             <div class="stat-item">
-              <span class="stat-value">8</span>
-              <span class="stat-label">Open-source projects (MIT)</span>
+              <span class="stat-value">18/22</span>
+              <span class="stat-label">Elms held-out behavioral checks passed</span>
             </div>
             <div class="stat-item">
-              <span class="stat-value">2</span>
-              <span class="stat-label">Live interactive web apps</span>
+              <span class="stat-value">5,384</span>
+              <span class="stat-label">SQL responses analyzed</span>
             </div>
             <div class="stat-item">
-              <span class="stat-value">8</span>
-              <span class="stat-label">Repos with GitHub Actions tests</span>
+              <span class="stat-value">Live</span>
+              <span class="stat-label">N4L invite-only league</span>
             </div>
           </div>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#causal">Explore work</a>
+            <a class="btn btn-primary" href="#featured">Explore work</a>
             <a class="btn btn-secondary" href="https://github.com/amaisel" target="_blank" rel="noopener">
               View GitHub ↗
             </a>
@@ -101,114 +102,28 @@
       <div class="filter-bar" role="region" aria-label="Filter projects">
         <div class="filter-group" role="group" aria-label="Project categories">
           <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
-          <button class="filter-btn" type="button" data-filter="causal" aria-pressed="false">Causal studies</button>
           <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">AI &amp; evals</button>
           <button class="filter-btn" type="button" data-filter="built" aria-pressed="false">Apps &amp; tools</button>
+          <button class="filter-btn" type="button" data-filter="causal" aria-pressed="false">Causal studies</button>
         </div>
         <span class="filter-count" id="filter-count">10 projects</span>
       </div>
     </div>
 
-    <!-- Section 1: Causal Studies -->
-    <section class="section" id="causal" data-category="causal">
+    <!-- Featured projects -->
+    <section class="section" id="featured" data-category="featured">
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-kicker">01 · Causal inference</p>
-            <h2 class="section-title">Did it cause that?</h2>
+            <p class="section-kicker">Selected work</p>
+            <h2 class="section-title">Featured projects</h2>
           </div>
           <p class="section-desc">
-            A schedule-based natural experiment in baseball and a matched difference-in-differences study of NYC 311 reports,
-            with pre-analysis plans and uncertainty intervals.
+            A tool-using assistant, a model evaluation framework and a live application.
           </p>
         </div>
-
-        <div class="card-stack">
-          <article class="project-card project-card--featured" id="project-abs-framing">
-            <figure class="card-media" data-zoomable>
-              <img
-                src="assets/abs-framing.png"
-                alt="Extra walks in robot-called Triple-A games: the main estimate and ten robustness checks"
-              />
-              <span class="media-zoom-hint">Click to zoom</span>
-            </figure>
-            <div class="card-body">
-              <div class="card-tag-row">
-                <span class="card-tag">Baseball · Natural experiment</span>
-                <span class="card-status">GitHub Actions tests</span>
-              </div>
-              <h3 class="card-title">Robot umpires</h3>
-              <p class="card-question">What happens when a robot calls every pitch — and did MLB challenges end framing?</p>
-              <p class="card-finding">
-                In weeks when Triple-A split games between full ABS and human-with-challenges, batters walked more
-                in robot-called games. A second study of MLB’s 2026 challenge season finds no clear end to catcher
-                framing yet.
-              </p>
-              <div class="card-metric">
-                +1.1 walks (95% CI: +0.7 to +1.5) and −0.8 strikeouts (−1.3 to −0.3) per 100 plate appearances, excluding intentional walks
-              </div>
-              <p class="card-caveat">
-                The walk estimate applies to Triple-A’s automated zones and scheduling. The plans document what was seen before they were locked and what changed after results.
-              </p>
-              <div class="card-links">
-                <a class="card-link" href="https://github.com/amaisel/abs-framing/blob/main/docs/triple-a/writeup.md" target="_blank" rel="noopener">Triple-A write-up ↗</a>
-                <a class="card-link" href="https://github.com/amaisel/abs-framing/blob/main/docs/writeup.md" target="_blank" rel="noopener">MLB framing study ↗</a>
-                <a class="card-link card-link--muted" href="https://github.com/amaisel/abs-framing" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card project-card--featured" id="project-rats-vs-bins">
-            <figure class="card-media" data-zoomable>
-              <img
-                src="assets/rats-vs-bins.png"
-                alt="West Harlem quarterly 311 rat reports against predicted values from similar NYC districts, alongside placebo districts"
-              />
-              <span class="media-zoom-hint">Click to zoom</span>
-            </figure>
-            <div class="card-body">
-              <div class="card-tag-row">
-                <span class="card-tag">NYC Open Data · Policy eval</span>
-                <span class="card-status">GitHub Actions tests</span>
-              </div>
-              <h3 class="card-title">Rats vs bins</h3>
-              <p class="card-question">Did West Harlem’s street trash bins reduce 311 rat reports?</p>
-              <p class="card-finding">
-                West Harlem recorded more reports than predicted from similar districts in the first full year.
-                The uncertainty range also includes a drop.
-              </p>
-              <div class="card-metric">
-                +16% vs. prediction from 10 matched districts (90% range: −21% to +68%)
-              </div>
-              <p class="card-caveat">
-                The same test was run on 52 untreated districts. With one treated district, a modest benefit could still be hidden by noise.
-              </p>
-              <div class="card-links">
-                <a class="card-link" href="https://github.com/amaisel/rats-vs-bins-nyc/blob/main/docs/writeup.md" target="_blank" rel="noopener">Read write-up ↗</a>
-                <a class="card-link card-link--muted" href="https://github.com/amaisel/rats-vs-bins-nyc" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 2: AI & Evals -->
-    <section class="section" id="ai-evals" data-category="ai">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-kicker">02 · Agents &amp; evaluation</p>
-            <h2 class="section-title">Can AI do the job?</h2>
-          </div>
-          <p class="section-desc">
-            Practical agent loops and automated evaluations that grade what a model actually did —
-            including cost tradeoffs, local 4B hardware limits, and failure modes.
-          </p>
-        </div>
-
-        <div class="card-grid">
-          <article class="project-card" id="project-elmsley">
+        <div class="card-grid featured-grid">
+          <article class="project-card" id="project-elmsley" data-category="ai">
             <figure class="card-media card-media--contain" data-zoomable>
               <img
                 src="assets/elmsley-demo.gif"
@@ -224,12 +139,17 @@
               <h3 class="card-title">Elms</h3>
               <p class="card-question">How reliably can a 4B model on a 16 GB Mac use tools for email, calendar, and to-dos?</p>
               <p class="card-finding">
-                The behavioral checks covered tool use and approvals across 32 tasks with six wordings each.
+                Built a local assistant with a custom agent loop, tool approval controls and repeatable evaluations.
                 The model sometimes followed planted web instructions, and the approval gate blocked email sending.
               </p>
               <div class="card-metric">
-                173 of 192 passed behavioral checks (90%, 95% CI: 83% to 96%). Two Claude Opus reviewers each judged about 70% of the answers correct or correct with minor errors.
+                18 of 22 held-out cases passed behavioral checks (82%, 95% CI: 61% to 93%).
               </div>
+              <p class="card-caveat">
+                Two held-out cases were written alongside the calendar fix and are less independent of it.
+                Two AI reviewers judged about 70% of answers correct or correct with minor errors in the separate
+                192-run development experiment. The results explain test limitations and later grader fixes.
+              </p>
               <div class="card-links">
                 <a class="card-link" href="https://github.com/amaisel/elmsley/blob/main/docs/writeup.md" target="_blank" rel="noopener">Write-up ↗</a>
                 <a class="card-link" href="https://github.com/amaisel/elmsley/blob/main/RESULTS.md" target="_blank" rel="noopener">Full results ↗</a>
@@ -238,7 +158,7 @@
             </div>
           </article>
 
-          <article class="project-card" id="project-city-data-agent">
+          <article class="project-card" id="project-city-data-agent" data-category="ai">
             <figure class="card-media card-media--contain" data-zoomable>
               <img
                 src="assets/city-data-agent-demo.gif"
@@ -254,12 +174,17 @@
               <h3 class="card-title">City data agent</h3>
               <p class="card-question">Does a SQL agent need to explore the database before writing its query?</p>
               <p class="card-finding">
-                On this question set, none of four models scored significantly better in agent mode. Passing meant matching the expected SQL results
-                or satisfying the rules for cases that called for clarification or refusal. In single-query mode, GPT-6 Luna cost about one-eighteenth as much per passing response as GPT-6.2 Sol.
+                Built a natural language SQL agent over five NYC datasets and compared four models.
+                On this question set, none scored significantly better in exploration mode.
               </p>
               <div class="card-metric">
-                4 models · 10.9M 311 rows + 4 NYC datasets · 3 percentage point gap (95% CI: 1.7 to 4.5, resampling question groups)
+                In single-query mode, GPT-6 Luna cost about one-eighteenth as much per passing response as GPT-6.2 Sol, with a 3 percentage point score gap.
               </div>
+              <p class="card-caveat">
+                Most questions required matching SQL results, a clarification or a refusal.
+                One question also accepted runnable SQL and an answer mentioning the correct date, without checking the arithmetic.
+                The write-up traces rate calculation failures to data joins and explains the regrading limitations.
+              </p>
               <div class="card-links">
                 <a class="card-link" href="https://github.com/amaisel/city-data-agent/blob/main/WRITEUP.md" target="_blank" rel="noopener">Read write-up ↗</a>
                 <a class="card-link card-link--muted" href="https://github.com/amaisel/city-data-agent" target="_blank" rel="noopener">Code</a>
@@ -267,6 +192,53 @@
             </div>
           </article>
 
+          <article class="project-card" id="project-n4l-app" data-category="built">
+            <figure class="card-media" data-zoomable>
+              <img src="assets/elogim-desktop.png" alt="N4L forecasting game showing probability sliders and a leaderboard with synthetic data" />
+              <span class="media-zoom-hint">Click to zoom</span>
+            </figure>
+            <div class="card-body">
+              <div class="card-tag-row">
+                <span class="card-tag">Flask · Postgres · Elo</span>
+                <span class="card-status">SQLite, Postgres &amp; browser tests</span>
+              </div>
+              <h3 class="card-title">N4L forecasting game</h3>
+              <p class="card-question">An invite-only NFL forecasting game for friends and family.</p>
+              <p class="card-finding">
+                Built and operate a Flask and PostgreSQL application with automated ESPN synchronization,
+                Brier scoring and multiplayer browser tests.
+              </p>
+              <div class="card-metric">
+                Browser picks carry their saved base so stale retries can be rejected when newer picks exist.
+              </div>
+              <p class="card-caveat">
+                Invite-only league for friends and family. The screenshot uses synthetic data.
+              </p>
+              <div class="card-links">
+                <a class="card-link" href="https://github.com/amaisel/elogim#readme" target="_blank" rel="noopener">Overview ↗</a>
+                <a class="card-link card-link--muted" href="https://github.com/amaisel/elogim/pull/26" target="_blank" rel="noopener">Retry case study ↗</a>
+                <a class="card-link card-link--muted" href="https://github.com/amaisel/elogim" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- More AI & Evals -->
+    <section class="section" id="ai-evals" data-category="ai">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Agents &amp; evaluation</p>
+            <h2 class="section-title">Can AI do the job?</h2>
+          </div>
+          <p class="section-desc">
+            Further experiments in forecasting and verifying factual claims.
+          </p>
+        </div>
+
+        <div class="card-grid">
           <article class="project-card" id="project-elogim-forecaster">
             <figure class="card-media" data-zoomable>
               <img
@@ -330,17 +302,16 @@
       </div>
     </section>
 
-    <!-- Section 3: Things I've Built -->
+    <!-- More apps and tools -->
     <section class="section" id="built" data-category="built">
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-kicker">03 · Software &amp; data products</p>
+            <p class="section-kicker">Software &amp; data products</p>
             <h2 class="section-title">Things I’ve built</h2>
           </div>
           <p class="section-desc">
-            Interactive maps, a full-stack forecasting game, and MCP tooling — mostly Python backends
-            paired with clean JavaScript front ends.
+            Interactive maps, data products and MCP tooling.
           </p>
         </div>
 
@@ -423,24 +394,87 @@
             </div>
           </article>
 
-          <article class="project-card" id="project-n4l-app">
+        </div>
+      </div>
+    </section>
+
+    <!-- Causal studies -->
+    <section class="section" id="causal" data-category="causal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Causal inference</p>
+            <h2 class="section-title">Did it cause that?</h2>
+          </div>
+          <p class="section-desc">
+            A schedule-based natural experiment in baseball and a matched difference-in-differences study of NYC 311 reports,
+            with pre-analysis plans and uncertainty intervals.
+          </p>
+        </div>
+
+        <div class="card-stack">
+          <article class="project-card project-card--featured" id="project-abs-framing">
+            <figure class="card-media" data-zoomable>
+              <img
+                src="assets/abs-framing.png"
+                alt="Extra walks in robot-called Triple-A games: the main estimate and ten robustness checks"
+              />
+              <span class="media-zoom-hint">Click to zoom</span>
+            </figure>
             <div class="card-body">
               <div class="card-tag-row">
-                <span class="card-tag">Flask · Postgres · Elo</span>
-                <span class="card-status">SQLite, Postgres &amp; browser tests</span>
+                <span class="card-tag">Baseball · Natural experiment</span>
+                <span class="card-status">GitHub Actions tests</span>
               </div>
-              <h3 class="card-title">N4L forecasting game</h3>
-              <p class="card-question">An invite-only NFL forecasting game for friends and family.</p>
+              <h3 class="card-title">Robot umpires</h3>
+              <p class="card-question">What happens when a robot calls every pitch — and did MLB challenges end framing?</p>
               <p class="card-finding">
-                Built with FiveThirtyEight-style Brier scoring, automated pick reminders, freshness watchdogs,
-                and Playwright tests — serving as the foundation for the LLM-vs-Elo backtest above.
+                In weeks when Triple-A split games between full ABS and human-with-challenges, batters walked more
+                in robot-called games. A second study of MLB’s 2026 challenge season finds no clear end to catcher
+                framing yet.
               </p>
               <div class="card-metric">
-                3 scheduled GitHub Actions workflows · Elo + Brier scoring
+                +1.1 walks (95% CI: +0.7 to +1.5) and −0.8 strikeouts (−1.3 to −0.3) per 100 plate appearances, excluding intentional walks
               </div>
+              <p class="card-caveat">
+                The walk estimate applies to Triple-A’s automated zones and scheduling. The plans document what was seen before they were locked and what changed after results.
+              </p>
               <div class="card-links">
-                <a class="card-link" href="https://github.com/amaisel/elogim#readme" target="_blank" rel="noopener">Overview ↗</a>
-                <a class="card-link card-link--muted" href="https://github.com/amaisel/elogim" target="_blank" rel="noopener">Code</a>
+                <a class="card-link" href="https://github.com/amaisel/abs-framing/blob/main/docs/triple-a/writeup.md" target="_blank" rel="noopener">Triple-A write-up ↗</a>
+                <a class="card-link" href="https://github.com/amaisel/abs-framing/blob/main/docs/writeup.md" target="_blank" rel="noopener">MLB framing study ↗</a>
+                <a class="card-link card-link--muted" href="https://github.com/amaisel/abs-framing" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-card--featured" id="project-rats-vs-bins">
+            <figure class="card-media" data-zoomable>
+              <img
+                src="assets/rats-vs-bins.png"
+                alt="West Harlem quarterly 311 rat reports against predicted values from similar NYC districts, alongside placebo districts"
+              />
+              <span class="media-zoom-hint">Click to zoom</span>
+            </figure>
+            <div class="card-body">
+              <div class="card-tag-row">
+                <span class="card-tag">NYC Open Data · Policy eval</span>
+                <span class="card-status">GitHub Actions tests</span>
+              </div>
+              <h3 class="card-title">Rats vs bins</h3>
+              <p class="card-question">Did West Harlem’s street trash bins reduce 311 rat reports?</p>
+              <p class="card-finding">
+                West Harlem recorded more reports than predicted from similar districts in the first full year.
+                The uncertainty range also includes a drop.
+              </p>
+              <div class="card-metric">
+                +16% vs. prediction from 10 matched districts (90% range: −21% to +68%)
+              </div>
+              <p class="card-caveat">
+                The same test was run on 52 untreated districts. With one treated district, a modest benefit could still be hidden by noise.
+              </p>
+              <div class="card-links">
+                <a class="card-link" href="https://github.com/amaisel/rats-vs-bins-nyc/blob/main/docs/writeup.md" target="_blank" rel="noopener">Read write-up ↗</a>
+                <a class="card-link card-link--muted" href="https://github.com/amaisel/rats-vs-bins-nyc" target="_blank" rel="noopener">Code</a>
               </div>
             </div>
           </article>
@@ -475,8 +509,8 @@
           <div class="principle">
             <h3>Transparent AI tooling</h3>
             <p>
-              I build with AI coding agents and separate review/audit agents, backed by automated CI,
-              synthetic tests, and reproducible pipelines.
+              I use AI coding agents and separate review and audit passes, backed by automated CI,
+              synthetic tests and reproducible pipelines.
             </p>
           </div>
         </div>
